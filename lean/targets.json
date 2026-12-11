@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034439-DEF6-GyDistinctPartitionTripleDominanceBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E_m^s$ be the set of integer partitions into exactly $m$ distinct positive parts, each at most $s$. Write $|\\lambda|$ for the sum of the parts of $\\lambda$. Define the two sets of ordered triples by\n\n$$\n\\begin{aligned}\nE^w_{n,p,j}\n&=\\bigl\\{(\\lambda_1,\\lambda_2,\\lambda_3)\\in\n E_n^{n+p+j}\\times E_p^{p+j}\\times E_{n+p}^{n+p+j-1}\n \\mid |\\lambda_1|+|\\lambda_2|+|\\lambda_3|=w\\bigr\\},\\\\\n\\widetilde{E}^w_{n,p,j}\n&=\\bigl\\{(\\mu_1,\\mu_2,\\mu_3)\\in\n E_n^{n+p+j-1}\\times E_p^{p+j-1}\\times E_{n+p}^{n+p+j}\n \\mid |\\mu_1|+|\\mu_2|+|\\mu_3|=w\\bigr\\}.\n\\end{aligned}\n$$\n\nFor every admissible choice of $n,p,j,w$, does there exist a bijection $f:E^w_{n,p,j}\\to\\widetilde{E}^w_{n,p,j}$ such that whenever $f(\\lambda_1,\\lambda_2,\\lambda_3)=(\\mu_1,\\mu_2,\\mu_3)$, the partition $\\lambda_1\\lambda_2\\lambda_3$ precedes $\\mu_1\\mu_2\\mu_3$ in dominance order?\n\nHere concatenation collects all the parts, retaining multiplicities across the three partitions, and sorts them in nonincreasing order. To precede in dominance order means that for each integer $k\\ge 1$, the sum of the $k$ largest parts of the source is at most the corresponding sum for the image. Missing parts are counted as zero.",
+          "title": "Gy’s dominance bijection conjecture for triples of distinct-part partitions",
+          "value": "The conjecture asks for a bijective comparison of concatenated partitions at each fixed weight. In the paper it serves as a route to the elementary symmetric polynomial triple-product inequality."
+        },
+        "zh": {
+          "statement": "记 $E_m^s$ 为恰有 $m$ 个互异正部件且每个部件不超过 $s$ 的整数分拆集合，记 $|\\lambda|$ 为分拆 $\\lambda$ 的部件之和。定义以下两个有序三元组集合。\n\n$$\n\\begin{aligned}\nE^w_{n,p,j}\n&=\\bigl\\{(\\lambda_1,\\lambda_2,\\lambda_3)\\in\n E_n^{n+p+j}\\times E_p^{p+j}\\times E_{n+p}^{n+p+j-1}\n \\mid |\\lambda_1|+|\\lambda_2|+|\\lambda_3|=w\\bigr\\},\\\\\n\\widetilde{E}^w_{n,p,j}\n&=\\bigl\\{(\\mu_1,\\mu_2,\\mu_3)\\in\n E_n^{n+p+j-1}\\times E_p^{p+j-1}\\times E_{n+p}^{n+p+j}\n \\mid |\\mu_1|+|\\mu_2|+|\\mu_3|=w\\bigr\\}.\n\\end{aligned}\n$$\n\n对每一组容许的 $n,p,j,w$，是否存在双射 $f:E^w_{n,p,j}\\to\\widetilde{E}^w_{n,p,j}$，使得当 $f(\\lambda_1,\\lambda_2,\\lambda_3)=(\\mu_1,\\mu_2,\\mu_3)$ 时，分拆 $\\lambda_1\\lambda_2\\lambda_3$ 在支配序下先于 $\\mu_1\\mu_2\\mu_3$？\n\n这里的拼接收集三个分拆的全部部件，保留来自不同分拆的重复部件，再按非增顺序排列。支配序条件是对每个整数 $k\\ge 1$，原三元组拼接后的前 $k$ 大部件之和不超过像三元组拼接后的对应和。缺少的部件按零计。",
+          "title": "Gy 关于不同部件分拆三元组的支配序双射猜想",
+          "value": "此猜想要求在每个固定权重下用双射比较拼接后的分拆。原文以此作为推出初等对称多项式三重积不等式的途径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 4, printed page 14, the distinct-parts assertion of Conjecture 4.1 and Remark 4.1.2. The definitions are on page 13.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed the bijection for distinct-part partitions, recorded the endpoint cases and gave the equal-cardinality reduction.",
+        "revision": "08312159dfc0d6aedec03d9dc7250f47ac99b44b",
+        "sha256": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e"
+      },
+      "state": "preparing",
+      "target_digest": "82cc66c63144abaccd7a959e229acdbcaeba3ff14ddbc49317c8a7fe4a8e8fb8"
+    }
+  }
 }
