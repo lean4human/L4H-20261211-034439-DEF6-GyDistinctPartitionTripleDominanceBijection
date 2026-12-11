@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E_m^s$ be the set of integer partitions into exactly $m$ distinct positive parts, each at most $s$. Write $|\\lambda|$ for the sum of the parts of $\\lambda$. Define the two sets of ordered triples by",
+      "id": "distinct-positive-partitions",
+      "lean_fragment": "  let isDistinctPartition := fun (length bound : ℕ) (parts : List ℕ) =>\n    parts.length = length ∧\n      parts.Pairwise (fun left right => right < left) ∧\n      ∀ part ∈ parts, 0 < part ∧ part ≤ bound",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E_m^s$ be the set of integer partitions into exactly $m$ distinct positive parts, each at most $s$. Write $|\\lambda|$ for the sum of the parts of $\\lambda$. Define the two sets of ordered triples by\n\n$$\n\\begin{aligned}\nE^w_{n,p,j}\n&=\\bigl\\{(\\lambda_1,\\lambda_2,\\lambda_3)\\in\n E_n^{n+p+j}\\times E_p^{p+j}\\times E_{n+p}^{n+p+j-1}\n \\mid |\\lambda_1|+|\\lambda_2|+|\\lambda_3|=w\\bigr\\},\\\\\n\\widetilde{E}^w_{n,p,j}\n&=\\bigl\\{(\\mu_1,\\mu_2,\\mu_3)\\in\n E_n^{n+p+j-1}\\times E_p^{p+j-1}\\times E_{n+p}^{n+p+j}\n \\mid |\\mu_1|+|\\mu_2|+|\\mu_3|=w\\bigr\\}.\n\\end{aligned}\n$$",
+      "id": "ordered-triples-at-fixed-weight",
+      "lean_fragment": "  let PartitionTriple := List ℕ × List ℕ × List ℕ\n  let concatenate := fun (triple : PartitionTriple) =>\n    triple.1 ++ triple.2.1 ++ triple.2.2\n  let weightedTriples := fun (n p firstBound secondBound thirdBound w : ℕ) =>\n    {triple : PartitionTriple //\n      isDistinctPartition n firstBound triple.1 ∧\n      isDistinctPartition p secondBound triple.2.1 ∧\n      isDistinctPartition (n + p) thirdBound triple.2.2 ∧\n      (concatenate triple).sum = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nE^w_{n,p,j}\n&=\\bigl\\{(\\lambda_1,\\lambda_2,\\lambda_3)\\in\n E_n^{n+p+j}\\times E_p^{p+j}\\times E_{n+p}^{n+p+j-1}\n \\mid |\\lambda_1|+|\\lambda_2|+|\\lambda_3|=w\\bigr\\},\\\\\n\\widetilde{E}^w_{n,p,j}\n&=\\bigl\\{(\\mu_1,\\mu_2,\\mu_3)\\in\n E_n^{n+p+j-1}\\times E_p^{p+j-1}\\times E_{n+p}^{n+p+j}\n \\mid |\\mu_1|+|\\mu_2|+|\\mu_3|=w\\bigr\\}.\n\\end{aligned}\n$$",
+      "id": "source-and-image-part-bounds",
+      "lean_fragment": "    let domain := weightedTriples n p (n + p + j) (p + j) (n + p + j - 1) w\n    let codomain := weightedTriples n p (n + p + j - 1) (p + j - 1) (n + p + j) w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers $n,p,j$ are positive, and the integer $w$ satisfies",
+      "id": "positive-parameters",
+      "lean_fragment": "  ∀ n p j w : ℕ,\n    0 < n → 0 < p → 0 < j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers $n,p,j$ are positive, and the integer $w$ satisfies\n\n$$\nn^2+p^2+np+n+p \\le w \\le (n+p+2j)(n+p).\n$$",
+      "id": "inclusive-weight-interval",
+      "lean_fragment": "    n ^ 2 + p ^ 2 + n * p + n + p ≤ w →\n    w ≤ (n + p + 2 * j) * (n + p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible choice of $n,p,j,w$, does there exist a bijection $f:E^w_{n,p,j}\\to\\widetilde{E}^w_{n,p,j}$ such that whenever $f(\\lambda_1,\\lambda_2,\\lambda_3)=(\\mu_1,\\mu_2,\\mu_3)$, the partition $\\lambda_1\\lambda_2\\lambda_3$ precedes $\\mu_1\\mu_2\\mu_3$ in dominance order?",
+      "id": "bijection-at-each-weight",
+      "lean_fragment": "    ∃ f : domain ≃ codomain,\n      ∀ triple : domain,\n        precedesInDominance (concatenate triple.val) (concatenate (f triple).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here concatenation collects all the parts, retaining multiplicities across the three partitions, and sorts them in nonincreasing order. To precede in dominance order means that for each integer $k\\ge 1$, the sum of the $k$ largest parts of the source is at most the corresponding sum for the image. Missing parts are counted as zero.",
+      "id": "weak-dominance-with-multiplicity",
+      "lean_fragment": "  let precedesInDominance := fun (parts imageParts : List ℕ) =>\n    ∃ (sortedParts sortedImageParts : List ℕ),\n      List.Perm parts sortedParts ∧\n      List.Perm imageParts sortedImageParts ∧\n      sortedParts.Pairwise (fun left right => right ≤ left) ∧\n      sortedImageParts.Pairwise (fun left right => right ≤ left) ∧\n      ∀ k : ℕ, 1 ≤ k → (sortedParts.take k).sum ≤ (sortedImageParts.take k).sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-08312159dfc0d6aedec03d9dc7250f47ac99b44b",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes each partition as a decreasing list of positive parts and each triple as an ordered product at a prescribed weight. It asks for one bijection per admissible weight that satisfies the required comparisons for every source triple.",
+      "credit": "René Gy proposed the distinct-parts assertion in Conjecture 4.1 of his 2026 article. He gives the two endpoint cases and notes that the finite equal-cardinality argument reduces the problem to a dominance-preserving injection.",
+      "motivation": "At each total weight, Gy asks whether the triples of distinct-part partitions can be paired so that the image has at least as large a sum of its largest parts at every prefix length. The paper uses this comparison as a route to inequalities for triple products of elementary symmetric polynomials.",
+      "statement": "Let $E_m^s$ be the set of integer partitions into exactly $m$ distinct positive parts, each at most $s$. Write $|\\lambda|$ for the sum of the parts of $\\lambda$. Define the two sets of ordered triples by\n\n$$\n\\begin{aligned}\nE^w_{n,p,j}\n&=\\bigl\\{(\\lambda_1,\\lambda_2,\\lambda_3)\\in\n E_n^{n+p+j}\\times E_p^{p+j}\\times E_{n+p}^{n+p+j-1}\n \\mid |\\lambda_1|+|\\lambda_2|+|\\lambda_3|=w\\bigr\\},\\\\\n\\widetilde{E}^w_{n,p,j}\n&=\\bigl\\{(\\mu_1,\\mu_2,\\mu_3)\\in\n E_n^{n+p+j-1}\\times E_p^{p+j-1}\\times E_{n+p}^{n+p+j}\n \\mid |\\mu_1|+|\\mu_2|+|\\mu_3|=w\\bigr\\}.\n\\end{aligned}\n$$\n\nFor every admissible choice of $n,p,j,w$, does there exist a bijection $f:E^w_{n,p,j}\\to\\widetilde{E}^w_{n,p,j}$ such that whenever $f(\\lambda_1,\\lambda_2,\\lambda_3)=(\\mu_1,\\mu_2,\\mu_3)$, the partition $\\lambda_1\\lambda_2\\lambda_3$ precedes $\\mu_1\\mu_2\\mu_3$ in dominance order?\n\nHere concatenation collects all the parts, retaining multiplicities across the three partitions, and sorts them in nonincreasing order. To precede in dominance order means that for each integer $k\\ge 1$, the sum of the $k$ largest parts of the source is at most the corresponding sum for the image. Missing parts are counted as zero.",
+      "title": "Gy’s dominance bijection conjecture for triples of distinct-part partitions"
+    },
+    "zh": {
+      "contribution": "形式化用严格递减的正整数列表表示分拆，用有序三元组及其部件总和表示定权集合。每组容许参数和权重各要求一个双射，且每个源三元组及其像都满足相应的支配序条件。",
+      "credit": "René Gy 在二〇二六年的论文中提出猜想四点一的不同部件断言。他给出两个端点情形，并指出可利用两个有限集合等势把一般问题化为构造满足支配条件的单射。",
+      "motivation": "Gy 询问能否按总权重将不同部件分拆三元组配对，使像三元组拼接后任意给定项数的最大部件之和都至少与源三元组的对应和一样大。原文提出用这一比较推导初等对称多项式的三重积不等式。",
+      "statement": "记 $E_m^s$ 为恰有 $m$ 个互异正部件且每个部件不超过 $s$ 的整数分拆集合，记 $|\\lambda|$ 为分拆 $\\lambda$ 的部件之和。定义以下两个有序三元组集合。\n\n$$\n\\begin{aligned}\nE^w_{n,p,j}\n&=\\bigl\\{(\\lambda_1,\\lambda_2,\\lambda_3)\\in\n E_n^{n+p+j}\\times E_p^{p+j}\\times E_{n+p}^{n+p+j-1}\n \\mid |\\lambda_1|+|\\lambda_2|+|\\lambda_3|=w\\bigr\\},\\\\\n\\widetilde{E}^w_{n,p,j}\n&=\\bigl\\{(\\mu_1,\\mu_2,\\mu_3)\\in\n E_n^{n+p+j-1}\\times E_p^{p+j-1}\\times E_{n+p}^{n+p+j}\n \\mid |\\mu_1|+|\\mu_2|+|\\mu_3|=w\\bigr\\}.\n\\end{aligned}\n$$\n\n对每一组容许的 $n,p,j,w$，是否存在双射 $f:E^w_{n,p,j}\\to\\widetilde{E}^w_{n,p,j}$，使得当 $f(\\lambda_1,\\lambda_2,\\lambda_3)=(\\mu_1,\\mu_2,\\mu_3)$ 时，分拆 $\\lambda_1\\lambda_2\\lambda_3$ 在支配序下先于 $\\mu_1\\mu_2\\mu_3$？\n\n这里的拼接收集三个分拆的全部部件，保留来自不同分拆的重复部件，再按非增顺序排列。支配序条件是对每个整数 $k\\ge 1$，原三元组拼接后的前 $k$ 大部件之和不超过像三元组拼接后的对应和。缺少的部件按零计。",
+      "title": "Gy 关于不同部件分拆三元组的支配序双射猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034439-DEF6-GyDistinctPartitionTripleDominanceBijection",
+  "review_scope": {
+    "boundary_cases": "Each part bound is inclusive, and both weight endpoints are included. The positivity guards admit parameters equal to one. At and beyond the total number of parts, a prefix sum equals the full weight, as with zero padding.",
+    "correspondence": {
+      "conclusion": "For each such parameter and weight choice there exists a bijection from the elementary source triples to the tilded triples. For every source triple, the sums of its largest parts are at most the corresponding sums for its image.",
+      "correspondence": "The Lean guards reproduce the elementary weight interval, and the bounds in its two weighted subtype definitions match the displayed products factor by factor. Its equivalence supplies the bijection, and its sorted prefix comparison supplies weak dominance in the printed direction.",
+      "definitions": "The component lists are strictly decreasing, consist of positive integers and satisfy their length and bound. An ordered product stores the three lists. Its concatenated sum is the weight, and sorting by permutations preserves all repeated occurrences across the factors.",
+      "hypotheses": "The first, second and third parameters are independent positive integers. The weight is an integer between the two inclusive elementary endpoints and is automatically positive.",
+      "reviewer": "site-review-jbj9dM0HBBROjh72R2Xv_Tzxy0F3tkYiZ7OXr5DWAeA",
+      "scope": "This is the separately asserted elementary case of Conjecture 4.1. The complete homogeneous case has its own partition products and weight interval. The later statements on polynomial coefficient signs and log-concavity are separate questions.",
+      "source_statement": "René Gy states the elementary distinct-parts bijection in a separate sentence of Conjecture 4.1 on printed page fourteen. Page thirteen defines the partitions and dominance, and Remark 4.1.2 specifies the elementary weight interval."
+    },
+    "dependencies": "The target depends on Mathlib for ordinary naturals, lists and equivalences. The paper defines the order and sets directly. Its equal-cardinality and endpoint observations contextualize the question, and the formal statement asks for the general dominance-preserving bijection.",
+    "domains": "The parameters and the weight are natural numbers with positivity and weight guards representing the admissible integers. The two sets consist of ordered triples of canonical positive-part lists, with lengths the first parameter, the second parameter and their sum.",
+    "nonvacuity": "Every factor is feasible because its bound is at least its length. Its possible integer sizes form an interval by successive one-unit increments from the minimum list to the maximum list. Adding the three intervals gives the full weight interval on either side.",
+    "preparer": "site-publication-08312159dfc0d6aedec03d9dc7250f47ac99b44b",
+    "reviewer": "site-review-jbj9dM0HBBROjh72R2Xv_Tzxy0F3tkYiZ7OXr5DWAeA",
+    "source_sha256": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e",
+    "target_digest": "82cc66c63144abaccd7a959e229acdbcaeba3ff14ddbc49317c8a7fe4a8e8fb8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 4, printed page 14, the distinct-parts assertion of Conjecture 4.1 and Remark 4.1.2. The definitions are on page 13.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the bijection for distinct-part partitions, recorded the endpoint cases and gave the equal-cardinality reduction.",
+    "revision": "08312159dfc0d6aedec03d9dc7250f47ac99b44b",
+    "sha256": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e"
+  },
+  "source_digest": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e",
+  "sources": {
+    "README.md": {
+      "sha256": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isDistinctPartition := fun (length bound : ℕ) (parts : List ℕ) =>\n    parts.length = length ∧\n      parts.Pairwise (fun left right => right < left) ∧\n      ∀ part ∈ parts, 0 < part ∧ part ≤ bound\n  let PartitionTriple := List ℕ × List ℕ × List ℕ\n  let concatenate := fun (triple : PartitionTriple) =>\n    triple.1 ++ triple.2.1 ++ triple.2.2\n  let weightedTriples := fun (n p firstBound secondBound thirdBound w : ℕ) =>\n    {triple : PartitionTriple //\n      isDistinctPartition n firstBound triple.1 ∧\n      isDistinctPartition p secondBound triple.2.1 ∧\n      isDistinctPartition (n + p) thirdBound triple.2.2 ∧\n      (concatenate triple).sum = w}\n  let precedesInDominance := fun (parts imageParts : List ℕ) =>\n    ∃ (sortedParts sortedImageParts : List ℕ),\n      List.Perm parts sortedParts ∧\n      List.Perm imageParts sortedImageParts ∧\n      sortedParts.Pairwise (fun left right => right ≤ left) ∧\n      sortedImageParts.Pairwise (fun left right => right ≤ left) ∧\n      ∀ k : ℕ, 1 ≤ k → (sortedParts.take k).sum ≤ (sortedImageParts.take k).sum\n  ∀ n p j w : ℕ,\n    0 < n → 0 < p → 0 < j →\n    n ^ 2 + p ^ 2 + n * p + n + p ≤ w →\n    w ≤ (n + p + 2 * j) * (n + p) →\n    let domain := weightedTriples n p (n + p + j) (p + j) (n + p + j - 1) w\n    let codomain := weightedTriples n p (n + p + j - 1) (p + j - 1) (n + p + j) w\n    ∃ f : domain ≃ codomain,\n      ∀ triple : domain,\n        precedesInDominance (concatenate triple.val) (concatenate (f triple).val)\n",
+    "state": "preparing",
+    "target_digest": "82cc66c63144abaccd7a959e229acdbcaeba3ff14ddbc49317c8a7fe4a8e8fb8"
+  },
+  "target_id": "proposition"
+}

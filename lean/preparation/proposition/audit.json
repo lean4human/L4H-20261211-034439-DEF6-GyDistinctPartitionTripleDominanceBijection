@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A part equal to the bound is allowed. A zero part gives the same partition under zero padding and is omitted from the canonical list of positive parts.",
+      "clause": "distinct-positive-partitions",
+      "conclusion": "The representation describes precisely the elementary partition family. The three components retain their own distinctness conditions and can share a part value across components.",
+      "definitions": "The paper counts positive parts in the length and uses only sizes from one through the bound in the elementary monomials. A strictly decreasing list of positive naturals is the canonical representation.",
+      "dependencies": "The representation uses natural numbers, list length, pairwise comparison and membership from the sole Mathlib import. It introduces no premise involving a polynomial sequence.",
+      "hypotheses": "The list has exactly the required length. Its pairwise strict comparison excludes repetition within the factor, and the membership condition gives each part the inclusive upper bound.",
+      "nonvacuity": "The minimum partition of each prescribed length uses the successive positive integers from one through that length. All six factor bounds permit this list under the parameter hypotheses.",
+      "quantifiers": "Each of the three factors has a prescribed component length and a prescribed part bound. The positivity and bound condition applies to every entry of that component.",
+      "scope_and_credit": "This is the elementary family defined by René Gy on page thirteen. His complete homogeneous family allows repeated parts within a component and has its own separate assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest admissible weight, all components must take their respective minimum lists. At the largest weight, all components must take their respective maximum lists.",
+      "clause": "ordered-triples-at-fixed-weight",
+      "conclusion": "The two subtypes give the indicated fixed weight source and target sets. They preserve the multiplicity of a part shared by two or three factors.",
+      "definitions": "The product of three lists retains component order. List append retains every occurrence of a part and list sum is the sum of the three component sizes.",
+      "dependencies": "List append and sum use ordinary natural number arithmetic. The weights constrain the triples before the dominance predicate is evaluated.",
+      "hypotheses": "Each product factor independently satisfies its prescribed length and upper bound. The concatenated sum condition imposes exactly the total weight of the triple.",
+      "nonvacuity": "For a fixed feasible length and bound, consecutive sums can be reached by incrementing one part at a time while keeping the list distinct. The three integer sum intervals add to an integer interval.",
+      "quantifiers": "The target instantiates both triple families at the same arbitrary weight chosen before the bijection. Each element has an ordered first, second and third partition.",
+      "scope_and_credit": "The fixed weight elementary families are the third and fourth displayed definitions of Gy’s Conjecture 4.1. The complete homogeneous families have different bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the third parameter is one, the smaller second bound equals the second length and the smaller third bound equals the sum of the first two lengths. Their minimum partitions remain allowed.",
+      "clause": "source-and-image-part-bounds",
+      "conclusion": "The source and image definitions match the three superscripts of each elementary product in the printed order. Both sets use the identical weight parameter.",
+      "definitions": "The source bounds are the sum of all three parameters, the sum of the second and third parameters, and one below the first bound. The image lowers the first two bounds by one and raises the third by one.",
+      "dependencies": "The two let bindings call the same weighted triple construction. The strict comparisons and bounds come from that shared construction.",
+      "hypotheses": "Positivity of the parameters makes each natural subtraction by one agree with the ordinary integer subtraction in the paper. It also gives each component bound at least its prescribed length.",
+      "nonvacuity": "Every product factor is feasible. The attainable total sizes on each side range over the same integer interval specified in Remark 4.1.2.",
+      "quantifiers": "For every admissible parameter choice the two weighted families use lengths n, p, and their sum, in that order. The bounds depend on the three parameters and remain fixed across all triples.",
+      "scope_and_credit": "The source and image are the two elementary sets in the displayed formulas of Conjecture 4.1 on printed page fourteen. The two complete homogeneous sets are a separate pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least value of each parameter is one and it is allowed. The three positivity guards exclude zero, whose inclusion would change the formal domain.",
+      "clause": "positive-parameters",
+      "conclusion": "For every positive parameter triple and every admissible weight, the target asks for an equivalence of the corresponding two weighted triple types.",
+      "definitions": "A positive integer has its canonical natural number representative. The admissible weights also have natural representatives because their lower bound is positive.",
+      "dependencies": "The correspondence uses the usual interpretation of positive integers as naturals greater than zero. The permitted range of weights is handled by the following two guards.",
+      "hypotheses": "The target requires strict positivity for all three parameters. Their independent positivity is the full parameter condition at the start of Conjecture 4.1.",
+      "nonvacuity": "The parameters can all equal one, and each positive choice has partitions at the smallest admissible total size. The positivity requirements admit actual instances.",
+      "quantifiers": "The universal quantifiers cover every positive value of each of the three integer parameters independently. The weight is also universally quantified before any bijection is chosen.",
+      "scope_and_credit": "René Gy supplies these parameters in the opening sentence of Conjecture 4.1. The related polynomial questions have their own ordering assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gy explicitly discusses the minimum and maximum admissible weights, with a single triple on each side in either case. Both are retained by the two weak comparisons.",
+      "clause": "inclusive-weight-interval",
+      "conclusion": "The two guards give exactly the admissible elementary weight domain for the bijection assertion. The source and image then impose that same weight as an equality.",
+      "definitions": "The lower endpoint sums the minimum sizes for the three component lengths. The upper endpoint sums the largest permitted distinct parts in the three factors and agrees for the two products.",
+      "dependencies": "The lower endpoint is the sum of the three sums of successive positive integers. The upper endpoint uses the same fixed lengths together with the source or image bounds.",
+      "hypotheses": "Both inequalities are weak and retain the squared first and second parameters, their product, the two linear terms, and the factored upper endpoint.",
+      "nonvacuity": "A list of a feasible length realizes all integer sizes between its minimum and maximum by increasing the largest part to its maximum, then the next largest part, and continuing. The three factor intervals therefore cover every admissible total size.",
+      "quantifiers": "For each fixed positive parameter triple, the target covers every integer weight in the elementary interval of Remark 4.1.2, including both endpoints.",
+      "scope_and_credit": "This is the elementary interval in Remark 4.1.2 on page fourteen. The remark separately lists the interval for the complete homogeneous assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim retains the singleton cases at the ends of the weight interval. It also covers all interior weights, where image dominance imposes a condition beyond equal cardinality.",
+      "clause": "bijection-at-each-weight",
+      "conclusion": "The equivalence runs from the source set to the tilded image set and preserves dominance pointwise in the direction given by the paper.",
+      "definitions": "An equivalence supplies a forward map and an inverse on the indicated fixed weight subtypes. Application to a source triple returns a member of the image subtype.",
+      "dependencies": "The equivalence is the ordinary Lean structure with inverse laws. The paper’s injection reduction relies on finite equal cardinality and is an alternate route to the same conclusion.",
+      "hypotheses": "Both subtypes are built from precisely the stipulated distinct part products and weight. Every positive admissible choice receives its own existential assertion.",
+      "nonvacuity": "Both types are finite and inhabited at each permitted weight. The equal cardinality observation in the paper only accounts for the availability of an unrestricted pairing.",
+      "quantifiers": "The existential equivalence is inside the universal parameter and weight scope and follows all guards. Its dominance property then covers every source triple.",
+      "scope_and_credit": "Gy separately asserts the existence of the elementary bijection in the sentence opening with Similarly. The scope includes the full assertion in that sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to or larger than the common length, both prefix sums are the common weight. This is the same value obtained by padding with zeros. The first positive index is one.",
+      "clause": "weak-dominance-with-multiplicity",
+      "conclusion": "The source prefix sum is at most the image prefix sum at every index. This is the direction of precedes in Gy’s definition and allows equality.",
+      "definitions": "List permutations retain multiplicities, and nonincreasing pairwise order sorts the lists. Taking the first k entries and summing gives the sum of the k largest parts.",
+      "dependencies": "The target uses list permutation, pairwise weak order, take and sum. The final call gives the source list first and the list of the forward image second.",
+      "hypotheses": "The concatenated source and image lists have equal total weight and both have twice the sum of the first two parameter lengths. Each component separately contains distinct positive entries.",
+      "nonvacuity": "Sorting does not obstruct the predicate because finite natural number lists admit a nonincreasing permutation. At the full length the required inequality is attained as equality.",
+      "quantifiers": "For each source triple and its image, the dominance condition is evaluated for every positive integer k, after selecting nonincreasing permutations of both concatenated lists.",
+      "scope_and_credit": "The dominance definition and the rule for collecting parts are on Gy’s page thirteen. The elementary sentence of Conjecture 4.1 on the next page uses both.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e9f049a5c75a714022deabf370bcf1a7d58cc08635f3a96cae9309e26d40976",
+  "repository": "lean4human/L4H-20261211-034439-DEF6-GyDistinctPartitionTripleDominanceBijection",
+  "reviewer_operation": "site-review-jbj9dM0HBBROjh72R2Xv_Tzxy0F3tkYiZ7OXr5DWAeA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original 2026 article credits René Gy and expressly states the distinct-part assertion of Conjecture 4.1. Printed pages thirteen and fourteen give the positive part convention, the multiset concatenation, weak dominance, both ordered elementary products, the common fixed weight, the independent positive parameters and both inclusive weight bounds. The frozen manuscript and target retain all of these conditions, and the target requires a bijection at each admissible weight with source prefix sums at most their image counterparts. The elementary clause is complete on its own. The author supplies the singleton endpoints and notes the equal-cardinality reduction on pages fourteen and fifteen.",
+  "source_digest": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e",
+  "target_id": "proposition"
+}
