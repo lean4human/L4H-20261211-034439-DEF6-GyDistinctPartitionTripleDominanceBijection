@@ -24,6 +24,30 @@
           "value": "此猜想要求在每个固定权重下用双射比较拼接后的分拆。原文以此作为推出初等对称多项式三重积不等式的途径。"
         }
       },
+      "review": {
+        "boundary_cases": "Each part bound is inclusive, and both weight endpoints are included. The positivity guards admit parameters equal to one. At and beyond the total number of parts, a prefix sum equals the full weight, as with zero padding.",
+        "correspondence": {
+          "conclusion": "For each such parameter and weight choice there exists a bijection from the elementary source triples to the tilded triples. For every source triple, the sums of its largest parts are at most the corresponding sums for its image.",
+          "correspondence": "The Lean guards reproduce the elementary weight interval, and the bounds in its two weighted subtype definitions match the displayed products factor by factor. Its equivalence supplies the bijection, and its sorted prefix comparison supplies weak dominance in the printed direction.",
+          "definitions": "The component lists are strictly decreasing, consist of positive integers and satisfy their length and bound. An ordered product stores the three lists. Its concatenated sum is the weight, and sorting by permutations preserves all repeated occurrences across the factors.",
+          "hypotheses": "The first, second and third parameters are independent positive integers. The weight is an integer between the two inclusive elementary endpoints and is automatically positive.",
+          "reviewer": "site-review-jbj9dM0HBBROjh72R2Xv_Tzxy0F3tkYiZ7OXr5DWAeA",
+          "scope": "This is the separately asserted elementary case of Conjecture 4.1. The complete homogeneous case has its own partition products and weight interval. The later statements on polynomial coefficient signs and log-concavity are separate questions.",
+          "source_statement": "René Gy states the elementary distinct-parts bijection in a separate sentence of Conjecture 4.1 on printed page fourteen. Page thirteen defines the partitions and dominance, and Remark 4.1.2 specifies the elementary weight interval."
+        },
+        "dependencies": "The target depends on Mathlib for ordinary naturals, lists and equivalences. The paper defines the order and sets directly. Its equal-cardinality and endpoint observations contextualize the question, and the formal statement asks for the general dominance-preserving bijection.",
+        "domains": "The parameters and the weight are natural numbers with positivity and weight guards representing the admissible integers. The two sets consist of ordered triples of canonical positive-part lists, with lengths the first parameter, the second parameter and their sum.",
+        "evidence": {
+          "audit_sha256": "be6f6391a9c9146a8000fd78a9247b469f40818ad0cf9325595aec7c4621852b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e9f049a5c75a714022deabf370bcf1a7d58cc08635f3a96cae9309e26d40976"
+        },
+        "nonvacuity": "Every factor is feasible because its bound is at least its length. Its possible integer sizes form an interval by successive one-unit increments from the minimum list to the maximum list. Adding the three intervals gives the full weight interval on either side.",
+        "preparer": "site-publication-08312159dfc0d6aedec03d9dc7250f47ac99b44b",
+        "reviewer": "site-review-jbj9dM0HBBROjh72R2Xv_Tzxy0F3tkYiZ7OXr5DWAeA",
+        "source_sha256": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e",
+        "target_digest": "82cc66c63144abaccd7a959e229acdbcaeba3ff14ddbc49317c8a7fe4a8e8fb8"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "08312159dfc0d6aedec03d9dc7250f47ac99b44b",
         "sha256": "3686ae24b207890a0be2951056b9e6774e0c9072b73966b2dc47113f155ee80e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82cc66c63144abaccd7a959e229acdbcaeba3ff14ddbc49317c8a7fe4a8e8fb8"
     }
   }
